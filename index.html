@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Conquête des Territoires</title>
+
+  <!-- On relie notre fichier CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ==============================
+       TOUTE LA PAGE = une grande boîte
+       ============================== -->
+  <div id="page">
+
+    <!-- ======= TITRE EN HAUT ======= -->
+    <div id="titre">
+      Conquête des Territoires
+    </div>
+
+    <!-- ======= ZONE PRINCIPALE (3 colonnes) ======= -->
+    <div id="zone-principale">
+
+      <!-- COLONNE GAUCHE : infos joueur 1 -->
+      <div id="panneau-gauche">
+        <div class="carte-joueur" id="info-j1">
+          <div class="nom-joueur">⚔️ Joueur 1</div>
+          <div class="score">Score : <span id="score-j1">0</span></div>
+          <div class="timer">⏱ <span id="timer-j1">30</span>s</div>
+        </div>
+
+        <!-- Liste des types d'unités (pour info) -->
+        <div class="carte-info">
+          <div class="carte-titre">Types d'unités</div>
+          <div class="type-unite">🪖 <b>Soldat (S)</b><br>Force: 2 | Dépl: 1 case</div>
+          <div class="type-unite">🐴 <b>Cavalier (C)</b><br>Force: 1 | Dépl: 1-2 cases</div>
+          <div class="type-unite">🛡️ <b>Tank (T)</b><br>Force: 3 | Dépl: 1 case</div>
+        </div>
+
+        <!-- Légende des cases -->
+        <div class="carte-info">
+          <div class="carte-titre">Types de cases</div>
+          <div class="legende-ligne"><span class="legende-case neutre"></span> Terrain neutre</div>
+          <div class="legende-ligne"><span class="legende-case j1"></span> Zone Joueur 1</div>
+          <div class="legende-ligne"><span class="legende-case j2"></span> Zone Joueur 2</div>
+          <div class="legende-ligne"><span class="legende-case bonus"></span> Bonus ⭐</div>
+          <div class="legende-ligne"><span class="legende-case piege"></span> Piège 💀</div>
+        </div>
+      </div>
+
+      <!-- COLONNE CENTRALE : la grille de jeu -->
+      <div id="zone-grille">
+
+        <!-- Numéros des colonnes (1 à 8) -->
+        <div id="numeros-colonnes">
+          <span></span> <!-- case vide pour l'alignement -->
+          <span>1</span><span>2</span><span>3</span>
+          <span>4</span><span>5</span><span>6</span>
+          <span>7</span><span>8</span>
+        </div>
+
+        <!-- La grille elle-même sera créée par JavaScript -->
+        <!-- On met juste un conteneur vide ici -->
+        <div id="grille-conteneur">
+          <div id="lettres-lignes">
+            <!-- Les lettres A B C D E F G H seront ajoutées par JS -->
+          </div>
+          <div id="grille">
+            <!-- Les 64 cases (8x8) seront créées par JavaScript -->
+          </div>
+        </div>
+
+        <!-- Message d'état du jeu (ce qui se passe) -->
+        <div id="message-etat">
+          Bienvenue ! Le jeu va commencer...
+        </div>
+
+        <!-- Boutons en bas -->
+        <div id="boutons-bas">
+          <button id="btn-recommencer">🔄 Recommencer</button>
+          <button id="btn-lancer-de">🎲 Lancer le dé</button>
+        </div>
+
+      </div>
+
+      <!-- COLONNE DROITE : infos joueur 2 + journal -->
+      <div id="panneau-droit">
+        <div class="carte-joueur" id="info-j2">
+          <div class="nom-joueur">⚔️ Joueur 2</div>
+          <div class="score">Score : <span id="score-j2">0</span></div>
+          <div class="timer">⏱ <span id="timer-j2">30</span>s</div>
+        </div>
+
+        <!-- Tour actuel -->
+        <div class="carte-info">
+          <div class="carte-titre">Tour actuel</div>
+          <div id="tour-actuel">Joueur 1</div>
+          <div id="phase-actuelle">Placement des unités</div>
+        </div>
+
+        <!-- Journal des actions -->
+        <div class="carte-info" id="journal-carte">
+          <div class="carte-titre">Journal des actions</div>
+          <div id="journal">
+            <!-- Les actions s'ajouteront ici -->
+            <div class="action-log">La partie commence...</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- fin zone-principale -->
+
+  </div><!-- fin page -->
+
+  <!-- On relie nos fichiers JavaScript (à la fin du body) -->
+<script src="JS/config.js"></script>
+<script src="JS/board.js"></script>
+<script src="JS/placement.js"></script>
+<script src="JS/combat.js"></script>
+<script src="JS/timer.js"></script>
+<script src="JS/game.js"></script>
+
+</body>
+</html>

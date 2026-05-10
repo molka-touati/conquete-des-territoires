@@ -1,0 +1,385 @@
+/* ================================================
+   CONQUÊTE DES TERRITOIRES — Feuille de style
+   ================================================
+   On définit d'abord les couleurs en "variables"
+   pour pouvoir les réutiliser partout facilement
+   ================================================ */
+
+:root {
+  --marron-fonce:  #3d1f0a;   /* fond général de la page */
+  --marron-moyen:  #6b3a1f;   /* bordures, séparateurs    */
+  --marron-clair:  #8b5a2b;   /* cartes, panneaux         */
+  --or:            #c9a84c;   /* titre, accents dorés     */
+  --beige:         #e8d5a3;   /* texte principal          */
+  --beige-clair:   #f5ead0;   /* fond des cartes          */
+
+  /* Couleurs des zones de jeu */
+  --case-neutre:   #d4b483;
+  --case-j1:       #6b8cba;   /* bleu pour joueur 1       */
+  --case-j2:       #ba6b6b;   /* rouge pour joueur 2      */
+  --case-bonus:    #6bba6b;   /* vert pour bonus          */
+  --case-piege:    #9b6bba;   /* violet pour piège        */
+  --case-possible: #f0e040;   /* jaune = où on peut aller */
+  --case-selectee: #ffffff;   /* blanc = unité choisie    */
+}
+
+/* ================================================
+   RESET : on efface les styles par défaut du navigateur
+   ================================================ */
+* {
+  margin: 0;          /* pas d'espace autour par défaut */
+  padding: 0;         /* pas d'espace intérieur par défaut */
+  box-sizing: border-box; /* les bordures ne débordent pas */
+}
+
+/* ================================================
+   BODY : toute la page
+   ================================================ */
+body {
+  background-color: var(--marron-fonce); /* fond marron très foncé */
+  font-family: 'Times New Roman', serif; /* police demandée */
+  color: var(--beige);                   /* texte en beige */
+  min-height: 100vh;                     /* hauteur minimum = toute la page */
+  display: flex;
+  justify-content: center;   /* centrer horizontalement */
+  align-items: flex-start;   /* coller en haut */
+  padding: 10px;
+}
+
+/* ================================================
+   PAGE : le grand conteneur blanc/marron
+   ================================================ */
+#page {
+  width: 100%;
+  max-width: 1300px; /* pas plus large que 1300 pixels */
+}
+
+/* ================================================
+   TITRE EN HAUT
+   ================================================ */
+#titre {
+  text-align: center;          /* centré */
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--or);            /* couleur dorée */
+  letter-spacing: 3px;         /* espacement entre les lettres */
+  text-transform: uppercase;   /* tout en majuscules */
+  padding: 12px 0;
+  border-bottom: 2px solid var(--or);
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 4px #000; /* ombre légère pour le relief */
+}
+
+/* ================================================
+   ZONE PRINCIPALE : les 3 colonnes côte à côte
+   display:flex = on les met en ligne
+   ================================================ */
+#zone-principale {
+  display: flex;      /* mettre les enfants en ligne */
+  gap: 10px;          /* espace entre les colonnes */
+  align-items: flex-start; /* aligner en haut */
+}
+
+/* ================================================
+   COLONNE GAUCHE ET DROITE
+   ================================================ */
+#panneau-gauche,
+#panneau-droit {
+  width: 220px;       /* largeur fixe */
+  flex-shrink: 0;     /* ne pas rétrécir */
+  display: flex;
+  flex-direction: column; /* empiler les cartes en colonne */
+  gap: 8px;
+}
+
+/* ================================================
+   CARTE JOUEUR (info joueur 1 / 2)
+   ================================================ */
+.carte-joueur {
+  background-color: var(--marron-clair);
+  border: 2px solid var(--or);
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+}
+
+.nom-joueur {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--or);
+  margin-bottom: 4px;
+}
+
+.score {
+  font-size: 14px;
+  color: var(--beige);
+}
+
+.timer {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--beige-clair);
+  margin-top: 4px;
+}
+
+/* Joueur actif : on met une bordure qui brille */
+.carte-joueur.actif {
+  border-color: #fff;
+  box-shadow: 0 0 8px var(--or);
+}
+
+/* ================================================
+   CARTES D'INFO (types d'unités, légende, journal)
+   ================================================ */
+.carte-info {
+  background-color: var(--beige-clair);
+  border: 1px solid var(--marron-moyen);
+  border-radius: 6px;
+  padding: 8px;
+  color: var(--marron-fonce);
+}
+
+.carte-titre {
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--marron-moyen);
+  border-bottom: 1px solid var(--marron-moyen);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+/* ================================================
+   TYPES D'UNITÉS dans la carte gauche
+   ================================================ */
+.type-unite {
+  font-size: 12px;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--marron-clair);
+  line-height: 1.5;
+}
+
+/* ================================================
+   LÉGENDE DES CASES
+   ================================================ */
+.legende-ligne {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 2px 0;
+}
+
+/* Petit carré de couleur dans la légende */
+.legende-case {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #333;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* On colorie chaque petit carré selon son type */
+.legende-case.neutre { background-color: var(--case-neutre); }
+.legende-case.j1     { background-color: var(--case-j1); }
+.legende-case.j2     { background-color: var(--case-j2); }
+.legende-case.bonus  { background-color: var(--case-bonus); }
+.legende-case.piege  { background-color: var(--case-piege); }
+
+/* ================================================
+   JOURNAL DES ACTIONS
+   ================================================ */
+#journal-carte {
+  flex: 1; /* prend tout l'espace restant */
+}
+
+#journal {
+  max-height: 250px;    /* pas plus haut que ça */
+  overflow-y: auto;     /* scroll si trop long */
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.action-log {
+  padding: 3px 0;
+  border-bottom: 1px dotted #ccc;
+  color: var(--marron-fonce);
+}
+
+.action-log.j1 { color: #2a4a8a; }  /* bleu pour j1 */
+.action-log.j2 { color: #8a2a2a; }  /* rouge pour j2 */
+
+/* ================================================
+   TOUR ACTUEL
+   ================================================ */
+#tour-actuel {
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  color: var(--marron-fonce);
+  padding: 4px;
+  background-color: var(--or);
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+#phase-actuelle {
+  font-size: 11px;
+  text-align: center;
+  color: var(--marron-moyen);
+}
+
+/* ================================================
+   COLONNE CENTRALE : la zone de jeu
+   ================================================ */
+#zone-grille {
+  flex: 1; /* prend tout l'espace restant entre les panneaux */
+  display: flex;
+  flex-direction: column; /* empiler en colonne */
+  align-items: center;
+  gap: 8px;
+}
+
+/* ================================================
+   NUMÉROS DES COLONNES (1 à 8)
+   ================================================ */
+#numeros-colonnes {
+  display: flex;
+  padding-left: 22px; /* pour aligner avec la grille */
+}
+
+#numeros-colonnes span {
+  width: 60px;        /* même largeur que chaque case */
+  text-align: center;
+  font-size: 13px;
+  color: var(--beige);
+  font-weight: bold;
+}
+
+/* ================================================
+   LETTRES DES LIGNES (A à H) + GRILLE ensemble
+   ================================================ */
+#grille-conteneur {
+  display: flex; /* lettres à gauche, grille à droite */
+}
+
+#lettres-lignes {
+  display: flex;
+  flex-direction: column; /* lettres empilées */
+}
+
+#lettres-lignes span {
+  height: 60px;       /* même hauteur que chaque case */
+  width: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--beige);
+  font-weight: bold;
+}
+
+/* ================================================
+   LA GRILLE 8x8
+   display:grid = création automatique d'une grille
+   ================================================ */
+#grille {
+  display: grid;
+  grid-template-columns: repeat(8, 60px); /* 8 colonnes de 60px */
+  grid-template-rows:    repeat(8, 60px); /* 8 lignes de 60px */
+  border: 2px solid var(--marron-moyen);
+}
+
+/* ================================================
+   CHAQUE CASE DE LA GRILLE
+   ================================================ */
+.case {
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--marron-moyen);
+  background-color: var(--case-neutre); /* couleur de base = beige sable */
+  display: flex;
+  align-items: center;     /* centrer le contenu */
+  justify-content: center;
+  font-size: 22px;         /* taille des emojis des unités */
+  cursor: pointer;         /* la souris devient une main */
+  position: relative;      /* pour positionner les petits textes */
+  transition: opacity 0.15s; /* légère animation au survol */
+}
+
+.case:hover {
+  opacity: 0.85; /* légèrement transparent au survol */
+}
+
+/* Les différents types de cases → on change juste la couleur */
+.case.j1     { background-color: var(--case-j1); }
+.case.j2     { background-color: var(--case-j2); }
+.case.bonus  { background-color: var(--case-bonus); }
+.case.piege  { background-color: var(--case-piege); }
+
+/* Case sélectionnée (unité choisie) */
+.case.selectee {
+  outline: 3px solid white;
+  outline-offset: -3px;
+}
+
+/* Case où on peut aller (déplacement possible) */
+.case.possible {
+  background-color: var(--case-possible);
+}
+
+/* Petit texte en bas à droite de la case (nom de l'unité) */
+.case .etiquette {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #333;
+  background: rgba(255,255,255,0.6);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* ================================================
+   MESSAGE D'ÉTAT (ce qui se passe dans le jeu)
+   ================================================ */
+#message-etat {
+  background-color: var(--beige-clair);
+  color: var(--marron-fonce);
+  border: 1px solid var(--marron-moyen);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  text-align: center;
+  width: 100%;
+  max-width: 480px;
+  font-style: italic;
+}
+
+/* ================================================
+   BOUTONS EN BAS
+   ================================================ */
+#boutons-bas {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  background-color: var(--marron-moyen);
+  color: var(--beige-clair);
+  border: 2px solid var(--or);
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-family: 'Times New Roman', serif;
+  font-size: 14px;
+  cursor: pointer;        /* main au survol */
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: var(--or); /* devient doré au survol */
+  color: var(--marron-fonce);
+}
